@@ -1,7 +1,7 @@
 name: ghar_naksha_ai
-description: Smart 2D/3D Floor Plan & Multi-Floor House Elevation Designer (1 to 4 Floors) for Play Store & Android APK.
+description: Smart 2D/3D Floor Plan, Room Interior Architect & Multi-Floor House Elevation Designer (1 to 4 Floors) with Anti-Screenshot & Paid PDF Export.
 publish_to: 'none'
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
@@ -10,6 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.6
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  flutter_windowmanager_plus: ^1.0.1
 
 dev_dependencies:
   flutter_test:
