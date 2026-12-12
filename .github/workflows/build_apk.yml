@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,10 +39,25 @@ jobs:
       - name: Build Play Store App Bundle (AAB)
         run: flutter build appbundle --release
 
-      - name: Upload APK & Play Store AAB
+      - name: Copy Direct Download Files
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk GharNakshaAI-v1.0.apk
+          cp build/app/outputs/bundle/release/app-release.aab GharNakshaAI-v1.0.aab
+
+      - name: Upload APK & Play Store AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: GharNakshaAI-Android-Build
           path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/bundle/release/app-release.aab
+            GharNakshaAI-v1.0.apk
+            GharNakshaAI-v1.0.aab
+
+      - name: Publish Direct APK & AAB to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Ghar Naksha AI Pro v1.0.${{ github.run_number }}
+          body: "Direct downloadable Android APK (GharNakshaAI-v1.0.apk) and Google Play Store Bundle (GharNakshaAI-v1.0.aab)."
+          files: |
+            GharNakshaAI-v1.0.apk
+            GharNakshaAI-v1.0.aab
