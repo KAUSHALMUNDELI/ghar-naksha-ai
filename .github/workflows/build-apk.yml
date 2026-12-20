@@ -1,0 +1,34 @@
+name: APK banayein
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Android project banayein
+        run: |
+          mkdir www && cp index.html www/
+          npm init -y
+          npm install @capacitor/core@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 @capacitor-community/admob@8
+          npm install -D @capacitor/cli@8
+          echo '{"appId":"com.gharnaksha.app","appName":"Ghar Naksha","webDir":"www"}' > capacitor.config.json
+          npx cap add android
+          # TEST AdMob app ID. Release se pehle apna ID lagayein.
+          sed -i 's#</application>#<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/></application>#' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+      - name: APK build
+        run: cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ghar-naksha-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
